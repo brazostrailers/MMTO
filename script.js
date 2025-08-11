@@ -1,8 +1,6 @@
 // Configuración de la API
 const API_BASE = '/api';
 
-console.log('🚀 Script.js cargado correctamente!');
-
 // Variables globales
 let currentDate = new Date();
 let currentView = 'calendar';
@@ -696,19 +694,12 @@ async function updatePeopleList(searchTerm = '') {
 
 // Marcar asistencia con feedback visual inmediato
 async function markAttendanceVisual(employeeId, date, status, buttonElement) {
-    console.log('🎯 FUNCIÓN NUEVA markAttendanceVisual llamada:', { employeeId, date, status });
-    console.log('🎯 Esta función DEBERÍA ejecutarse para absent');
-    
     try {
         // Si es un rechazo (absent), mostrar el modal para obtener la razón
         if (status === 'absent') {
-            console.log('❌ Status es absent, intentando mostrar modal...');
-            
             // Encontrar el nombre del empleado
             const personItem = buttonElement.closest('.person-item');
             const personName = personItem.querySelector('.person-name').textContent;
-            
-            console.log('👤 Nombre del empleado:', personName);
             
             // Guardar los datos para el modal
             rejectionModalData = {
@@ -718,17 +709,12 @@ async function markAttendanceVisual(employeeId, date, status, buttonElement) {
                 buttonElement: buttonElement
             };
             
-            console.log('💾 Datos del modal guardados:', rejectionModalData);
-            
             // Mostrar el modal
-            console.log('🔍 Llamando showRejectionModal...');
             showRejectionModal();
-            console.log('✅ showRejectionModal ejecutado');
             return;
         }
         
         // Para status 'present', proceder normalmente
-        console.log('✅ Status es present, procesando normalmente...');
         await processAttendanceVisual(employeeId, date, status, buttonElement, null);
         
     } catch (error) {
@@ -864,9 +850,6 @@ function showNotification(message, type = 'info') {
 
 // Marcar asistencia
 async function markAttendance(employeeId, date, status) {
-    console.log('⚠️ FUNCIÓN VIEJA markAttendance ejecutada:', { employeeId, date, status });
-    console.log('⚠️ Esta función NO debería ejecutarse para absent');
-    
     try {
         await saveAttendance(employeeId, date, status);
         
@@ -947,19 +930,10 @@ window.clearAttendance = clearAttendance;
 
 // Mostrar el modal de rechazo
 function showRejectionModal() {
-    console.log('🔍 showRejectionModal iniciado');
-    
     const modal = document.getElementById('rejection-modal');
     const employeeNameElement = document.getElementById('rejection-employee-name');
     const reasonTextarea = document.getElementById('rejection-reason');
     const charCount = document.getElementById('char-count');
-    
-    console.log('🔍 Elementos encontrados:', {
-        modal: modal ? 'OK' : 'NO ENCONTRADO',
-        employeeNameElement: employeeNameElement ? 'OK' : 'NO ENCONTRADO',
-        reasonTextarea: reasonTextarea ? 'OK' : 'NO ENCONTRADO',
-        charCount: charCount ? 'OK' : 'NO ENCONTRADO'
-    });
     
     if (!modal) {
         console.error('❌ No se encontró el modal rejection-modal');
@@ -969,31 +943,25 @@ function showRejectionModal() {
     // Establecer nombre del empleado
     if (employeeNameElement) {
         employeeNameElement.textContent = `Empleado: ${rejectionModalData.employeeName}`;
-        console.log('👤 Nombre del empleado establecido:', rejectionModalData.employeeName);
     }
     
     // Limpiar textarea
     if (reasonTextarea) {
         reasonTextarea.value = '';
-        console.log('📝 Textarea limpiado');
     }
     
     if (charCount) {
         charCount.textContent = '0';
         charCount.parentElement.classList.remove('warning', 'danger');
-        console.log('🔢 Contador de caracteres reiniciado');
     }
     
     // Mostrar modal
-    console.log('🎭 Agregando clase show al modal...');
     modal.classList.add('show');
-    console.log('✅ Clase show agregada');
     
     // Focus en textarea después de la animación
     setTimeout(() => {
         if (reasonTextarea) {
             reasonTextarea.focus();
-            console.log('🎯 Focus puesto en textarea');
         }
     }, 300);
 }

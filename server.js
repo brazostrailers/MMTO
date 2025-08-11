@@ -179,30 +179,18 @@ app.get('/api/employees', (req, res) => {
 app.post('/api/attendance', (req, res) => {
     const { employee_id, date, status, rejection_reason } = req.body;
     
-    // Log para debugging
-    console.log('Datos recibidos:', {
-        employee_id,
-        date,
-        status,
-        rejection_reason,
-        body: req.body
-    });
-    
     if (!employee_id || !date || !status) {
-        console.log('Error: Faltan datos requeridos');
         res.status(400).json({ error: 'Faltan datos requeridos', received: req.body });
         return;
     }
     
     if (!['present', 'absent'].includes(status)) {
-        console.log('Error: Status inválido:', status);
         res.status(400).json({ error: 'Status debe ser "present" o "absent"' });
         return;
     }
     
     // Si el status es absent, la razón de rechazo es requerida
     if (status === 'absent' && (!rejection_reason || rejection_reason.trim() === '')) {
-        console.log('Error: Razón de rechazo requerida para ausente');
         res.status(400).json({ error: 'La razón de rechazo es requerida cuando el status es "absent"' });
         return;
     }
