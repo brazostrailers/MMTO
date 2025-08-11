@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=3.0, minimum-scale=0.5">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#007bff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TPMS Revisión">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="TPMS Revisión">
+    <meta name="msapplication-TileColor" content="#007bff">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Favicon y iconos PWA -->
+    <link rel="icon" type="image/png" href="/logo-tpms.png">
+    <link rel="apple-touch-icon" href="/logo-tpms.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo-tpms.png">
+    
+    <title>Revisión de TPMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Preload para mejor rendimiento en tablets -->
+    <link rel="preload" href="script.js" as="script">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla del Calendario -->
+        <div id="calendar-screen" class="screen active">
+            <!-- Debug Info (temporal) -->
+            
+            <div class="header">
+                <div class="app-logo">
+                    <img src="/logo-tpms.png" alt="Logo TPMS" class="logo-img">
+                    <h1>Revisión de TPMS</h1>
+                </div>
+                <div class="date-filters">
+                    <select id="year-select" aria-label="Seleccionar año">
+                        <!-- Se llenarán con JavaScript -->
+                    </select>
+                    <select id="month-select" aria-label="Seleccionar mes">
+                        <option value="0">Enero</option>
+                        <option value="1">Febrero</option>
+                        <option value="2">Marzo</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Mayo</option>
+                        <option value="5">Junio</option>
+                        <option value="6">Julio</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Septiembre</option>
+                        <option value="9">Octubre</option>
+                        <option value="10">Noviembre</option>
+                        <option value="11">Diciembre</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="day-name">Dom</div>
+                    <div class="day-name">Lun</div>
+                    <div class="day-name">Mar</div>
+                    <div class="day-name">Mié</div>
+                    <div class="day-name">Jue</div>
+                    <div class="day-name">Vie</div>
+                    <div class="day-name">Sáb</div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Se llenará con JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Lista de Personas -->
+        <div id="people-screen" class="screen">
+            <div class="header">
+                <button id="back-btn" class="back-button" aria-label="Volver al calendario">
+                    ← Volver al Calendario
+                </button>
+                <h1 id="selected-date-title">👥 Lista de Personas</h1>
+            </div>
+            
+            <div class="filters">
+                <input type="text" id="name-filter" placeholder="🔍 Buscar por nombre..." aria-label="Filtrar por nombre">
+                <select id="position-filter" aria-label="Filtrar por puesto">
+                    <option value="">Todos los soldadores</option>
+                    <option value="SOLDADOR I A">SOLDADOR I A</option>
+                    <option value="SOLDADOR I B">SOLDADOR I B</option>
+                    <option value="SOLDADOR I C">SOLDADOR I C</option>
+                    <option value="SOLDADOR II A">SOLDADOR II A</option>
+                    <option value="SOLDADOR II D">SOLDADOR II D</option>
+                </select>
+            </div>
+            
+            <div class="people-list" id="people-list">
+                <!-- Se llenará con JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Modal para Razón de Rechazo -->
+        <div id="rejection-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚠️ Razón del Rechazo</h3>
+                    <button class="modal-close" id="modal-close-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <p id="rejection-employee-name" class="employee-name-modal">Empleado: </p>
+                    <div class="form-group">
+                        <label for="rejection-reason">Ingrese la razón del rechazo:</label>
+                        <textarea 
+                            id="rejection-reason" 
+                            placeholder="Ej: No cumple con equipo de seguridad, llegada tarde, etc..."
+                            maxlength="500"
+                            rows="4"
+                        ></textarea>
+                        <small class="char-counter">
+                            <span id="char-count">0</span>/500 caracteres
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="modal-cancel-btn" class="btn-secondary">
+                        Cancelar
+                    </button>
+                    <button id="modal-confirm-btn" class="btn-primary">
+                        Confirmar Rechazo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado exitosamente:', registration.scope);
+                        
+                        // Mostrar banner de instalación si es disponible
+                        let deferredPrompt;
+                        window.addEventListener('beforeinstallprompt', (e) => {
+                            e.preventDefault();
+                            deferredPrompt = e;
+                            showInstallBanner();
+                        });
+                        
+                        function showInstallBanner() {
+                            // Crear banner de instalación
+                            const installBanner = document.createElement('div');
+                            installBanner.className = 'install-banner';
+                            installBanner.innerHTML = `
+                                <div class="install-content">
+                                    <img src="/logo-tpms.png" alt="Logo" class="install-logo">
+                                    <div class="install-text">
+                                        <h3>¡Instala TPMS Revisión!</h3>
+                                        <p>Accede rápidamente desde tu pantalla de inicio</p>
+                                    </div>
+                                    <div class="install-buttons">
+                                        <button id="install-btn">Instalar</button>
+                                        <button id="dismiss-btn">Ahora no</button>
+                                    </div>
+                                </div>
+                            `;
+                            document.body.appendChild(installBanner);
+                            
+                            // Eventos de los botones
+                            document.getElementById('install-btn').addEventListener('click', () => {
+                                if (deferredPrompt) {
+                                    deferredPrompt.prompt();
+                                    deferredPrompt.userChoice.then((choiceResult) => {
+                                        if (choiceResult.outcome === 'accepted') {
+                                            console.log('Usuario aceptó la instalación');
+                                        }
+                                        deferredPrompt = null;
+                                        installBanner.remove();
+                                    });
+                                }
+                            });
+                            
+                            document.getElementById('dismiss-btn').addEventListener('click', () => {
+                                installBanner.remove();
+                            });
+                            
+                            // Auto-dismiss después de 10 segundos
+                            setTimeout(() => {
+                                if (installBanner.parentNode) {
+                                    installBanner.remove();
+                                }
+                            }, 10000);
+                        }
+                    })
+                    .catch(error => {
+                        console.log('Error al registrar Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

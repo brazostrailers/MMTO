@@ -1,0 +1,1356 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    /* Optimización para tablets */
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Contenedor principal */
+#app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+    min-height: 100vh;
+}
+
+/* Pantallas */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Header optimizado para tablets */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo de la aplicación */
+.app-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.logo-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header h1 {
+    margin-bottom: 0;
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+/* Botón de regreso mejorado para tablet */
+.back-button {
+    background: linear-gradient(135deg, #43a047 0%, #388e3c 100%);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(67, 160, 71, 0.3);
+    margin-bottom: 15px;
+    min-height: 50px;
+    min-width: 200px;
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 160, 71, 0.4);
+}
+
+.back-button:active {
+    transform: translateY(0);
+}
+
+/* Filtros de fecha optimizados para táctil */
+.date-filters {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.date-filters select {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    min-width: 140px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.date-filters select:focus {
+    outline: 3px solid rgba(255, 255, 255, 0.4);
+    transform: scale(1.02);
+}
+
+.date-filters select:active {
+    transform: scale(0.98);
+}
+
+/* Calendario optimizado para tablets */
+.calendar-container {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    margin-bottom: 15px;
+}
+
+.day-name {
+    background: #f8f9fa;
+    padding: 18px 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #495057;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+/* Días del calendario optimizados para táctil */
+.calendar-day {
+    background: white;
+    padding: 20px 15px;
+    text-align: center;
+    border: 2px solid #e9ecef;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 8px;
+    /* Mejora la experiencia táctil */
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.calendar-day:hover {
+    background: #e3f2fd;
+    transform: scale(1.05);
+    border-color: #2196f3;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.calendar-day:active {
+    transform: scale(0.95);
+}
+
+.calendar-day.other-month {
+    color: #adb5bd;
+    background: #f8f9fa;
+    border-color: #dee2e6;
+}
+
+.calendar-day.today {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    color: white;
+    font-weight: bold;
+    border-color: #1565c0;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+.calendar-day.today .attendance-indicator {
+    background: rgba(255, 255, 255, 0.95);
+    font-weight: 700;
+}
+
+.calendar-day.today .day-number {
+    color: white;
+}
+
+.calendar-day.selected {
+    background: #4caf50;
+    color: white;
+    border-color: #388e3c;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+/* Estilos para días del calendario */
+.calendar-day {
+    position: relative;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.day-number {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.day-attendance-indicators {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    min-height: 20px;
+}
+
+.attendance-indicator {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 3px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    line-height: 1;
+}
+
+.present-indicator {
+    color: #2e7d32;
+    border: 1px solid #4caf50;
+}
+
+.absent-indicator {
+    color: #c62828;
+    border: 1px solid #f44336;
+}
+
+/* Días con asistencia registrada */
+.calendar-day.has-attendance {
+    background: linear-gradient(135deg, #e8f5e8 0%, #ffffff 100%);
+    border-color: #4caf50;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+}
+
+.calendar-day.has-attendance:hover {
+    background: linear-gradient(135deg, #c8e6c9 0%, #e8f5e8 100%);
+    border-color: #388e3c;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Días con asistencia completa */
+.calendar-day.attendance-complete {
+    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+    border-color: #2e7d32;
+    box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+}
+
+.calendar-day.attendance-complete::after {
+    content: '📋';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* Botón de volver optimizado para tablets */
+.back-button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-button:hover {
+    background: white;
+    color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:active {
+    transform: translateY(0);
+}
+
+/* Filtros de personas optimizados para tablets */
+.filters {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.filters input,
+.filters select {
+    flex: 1;
+    padding: 18px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 18px;
+    min-width: 220px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.filters input::placeholder {
+    color: #6c757d;
+    font-weight: 400;
+}
+
+/* Lista de personas optimizada para tablets */
+.people-list {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    max-height: 70vh;
+    overflow-y: auto;
+    /* Scroll suave en tablets */
+    -webkit-overflow-scrolling: touch;
+}
+
+.people-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.people-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.people-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.people-list::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Elementos de persona optimizados para tablets */
+.person-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 15px;
+    border-bottom: 2px solid #e9ecef;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #fafafa;
+}
+
+.person-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.person-item:hover {
+    background: #f0f8ff;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.person-info {
+    flex-grow: 1;
+    margin-right: 15px;
+}
+
+.person-name {
+    font-weight: bold;
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.person-details {
+    color: #666;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.person-actions {
+    display: flex;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+/* Botones de acción optimizados para táctil */
+.action-button {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    min-width: 60px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Optimización táctil */
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.check-button {
+    background: #4caf50;
+    color: white;
+}
+
+.check-button:hover {
+    background: #45a049;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.check-button:active {
+    transform: scale(0.95);
+}
+
+.x-button {
+    background: #f44336;
+    color: white;
+}
+
+.x-button:hover {
+    background: #da190b;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+}
+
+.x-button:active {
+    transform: scale(0.95);
+}
+
+.action-button.selected {
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.2);
+    transform: scale(1.15);
+    z-index: 10;
+    position: relative;
+}
+
+/* Estados de marcado mejorados con iconos visuales */
+.person-item.marked-check {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(76, 175, 80, 0.05) 100%);
+    border-left: 6px solid #4caf50;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+}
+
+.person-item.marked-check .person-name::after {
+    content: " ✅";
+    color: #4caf50;
+    font-size: 1.2em;
+    margin-left: 10px;
+}
+
+.person-item.marked-x {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.15) 0%, rgba(244, 67, 54, 0.05) 100%);
+    border-left: 6px solid #f44336;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.2);
+}
+
+.person-item.marked-x .person-name::after {
+    content: " ❌";
+    color: #f44336;
+    font-size: 1.2em;
+    margin-left: 10px;
+}
+
+/* Efecto de botón seleccionado */
+.person-item.marked-check .check-button {
+    background: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+    transform: scale(1.1);
+}
+
+.person-item.marked-x .x-button {
+    background: #c62828;
+    box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.3);
+    transform: scale(1.1);
+}
+
+/* Botón de limpiar mejorado */
+.clear-btn {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s ease;
+    min-width: 50px;
+    min-height: 50px;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+}
+
+.clear-btn:hover {
+    background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+}
+
+.clear-btn:active {
+    transform: scale(0.95);
+}
+
+/* Mensaje cuando no hay resultados */
+.no-results {
+    text-align: center;
+    padding: 50px;
+    color: #666;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* Responsive específico para tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+    #app {
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .calendar-day {
+        min-height: 70px;
+        font-size: 20px;
+    }
+    
+    .person-name {
+        font-size: 22px;
+    }
+    
+    .person-details {
+        font-size: 18px;
+    }
+    
+    .action-button {
+        min-width: 70px;
+        min-height: 70px;
+        font-size: 28px;
+    }
+}
+
+/* Tablets en modo landscape */
+@media (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
+    .filters {
+        flex-direction: row;
+    }
+    
+    .filters input,
+    .filters select {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .person-actions {
+        gap: 20px;
+    }
+    
+    .action-button {
+        min-width: 75px;
+        min-height: 75px;
+        font-size: 30px;
+    }
+}
+
+/* Tablets en modo portrait */
+@media (max-width: 768px) {
+    #app {
+        padding: 15px 10px;
+    }
+    
+    .header {
+        padding: 20px 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .date-filters {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .date-filters select {
+        width: 100%;
+        max-width: 250px;
+        margin-bottom: 10px;
+    }
+    
+    .calendar-day {
+        padding: 15px 8px;
+        min-height: 55px;
+        font-size: 16px;
+    }
+    
+    .day-name {
+        padding: 12px 5px;
+        font-size: 14px;
+    }
+    
+    .filters {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .filters input,
+    .filters select {
+        min-width: auto;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .person-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+    
+    .person-info {
+        margin-right: 0;
+        width: 100%;
+    }
+    
+    .person-actions {
+        align-self: center;
+        gap: 20px;
+    }
+    
+    .action-button {
+        min-width: 65px;
+        min-height: 65px;
+        font-size: 26px;
+    }
+}
+
+/* Mejoras adicionales para dispositivos táctiles */
+@media (hover: none) and (pointer: coarse) {
+    .calendar-day:hover,
+    .person-item:hover,
+    .action-button:hover,
+    .back-button:hover {
+        transform: none;
+    }
+    
+    .calendar-day:active {
+        background: #e3f2fd;
+        transform: scale(0.95);
+    }
+    
+    .person-item:active {
+        background: #f0f8ff;
+        transform: scale(0.98);
+    }
+}
+
+/* Animación de feedback mejorada para tablets */
+.feedback-notification {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    padding: 20px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+/* Estilos adicionales para el modal de detalle del día */
+.day-detail-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.2rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #7f8c8d;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.close-modal:hover {
+    background-color: #ecf0f1;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.attendance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.attendance-record {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.employee-info {
+    flex: 1;
+}
+
+.employee-name {
+    font-weight: bold;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.employee-id,
+.employee-department {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-right: 15px;
+}
+
+.attendance-status {
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    border-radius: 20px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.attendance-status.present {
+    background-color: #d4edda;
+}
+
+.attendance-status.absent {
+    background-color: #f8d7da;
+}
+
+.loading {
+    text-align: center;
+    color: #7f8c8d;
+    font-style: italic;
+    padding: 20px;
+}
+
+.no-records {
+    text-align: center;
+    color: #7f8c8d;
+    font-style: italic;
+    padding: 40px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+}
+
+/* Notificaciones toast */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 300px;
+    max-width: 500px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification.success {
+    background-color: #27ae60;
+}
+
+.notification.error {
+    background-color: #e74c3c;
+}
+
+.notification.warning {
+    background-color: #f39c12;
+}
+
+.notification.info {
+    background-color: #3498db;
+}
+
+.notification button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.notification button:hover {
+    opacity: 1;
+}
+
+/* ===== PWA INSTALL BANNER ===== */
+.install-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    animation: slideUpFadeIn 0.5s ease-out;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.install-content {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+}
+
+.install-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px;
+    flex-shrink: 0;
+}
+
+.install-text {
+    flex: 1;
+}
+
+.install-text h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.install-text p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.install-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.install-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    min-width: 100px;
+}
+
+.install-buttons #install-btn {
+    background: white;
+    color: #667eea;
+}
+
+.install-buttons #install-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+.install-buttons #dismiss-btn {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.install-buttons #dismiss-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideUpFadeIn {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive para tablets más pequeñas */
+@media (max-width: 600px) {
+    .install-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .install-buttons {
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .install-buttons button {
+        flex: 1;
+    }
+}
+
+/* PWA en modo standalone */
+@media (display-mode: standalone) {
+    .install-banner {
+        display: none;
+    }
+}
+
+/* Indicador de PWA instalada */
+.pwa-status {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #27ae60;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    z-index: 999;
+    opacity: 0.8;
+}
+
+@media (display-mode: standalone) {
+    .pwa-status::after {
+        content: "📱 App instalada";
+    }
+}
+
+/* ===== MODAL DE RECHAZO ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+    margin: 20px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #e74c3c;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.modal-body {
+    padding: 20px 24px;
+}
+
+.employee-name-modal {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.2s;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.char-counter {
+    display: block;
+    text-align: right;
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.char-counter.warning {
+    color: #f39c12;
+}
+
+.char-counter.danger {
+    color: #e74c3c;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 16px 24px 24px;
+    justify-content: flex-end;
+}
+
+.modal-footer button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+    min-width: 120px;
+}
+
+.btn-secondary {
+    background: #f8f9fa;
+    color: #666;
+    border: 2px solid #e9ecef;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+    color: #495057;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== COLLAPSE PARA MOSTRAR RAZONES DE RECHAZO ===== */
+.person-item.has-rejection {
+    border-left: 4px solid #e74c3c;
+}
+
+.person-item.has-rejection .person-info {
+    position: relative;
+}
+
+.person-item.has-rejection .person-info::after {
+    content: "⚠️";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    animation: pulse 2s infinite;
+}
+
+.rejection-details {
+    background: #fdf2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    margin-top: 12px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.rejection-details.collapsed {
+    max-height: 0;
+    border: none;
+    margin-top: 0;
+}
+
+.rejection-details.expanded {
+    max-height: 200px;
+}
+
+.rejection-content {
+    padding: 16px;
+}
+
+.rejection-title {
+    font-weight: 600;
+    color: #dc2626;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rejection-text {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #dc2626;
+    color: #374151;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-header {
+        padding: 20px 16px 12px;
+    }
+    
+    .modal-body {
+        padding: 16px;
+    }
+    
+    .modal-footer {
+        padding: 12px 16px 20px;
+        flex-direction: column;
+    }
+    
+    .modal-footer button {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}

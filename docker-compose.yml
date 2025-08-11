@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mmto-app:
+    build: .
+    ports:
+      - "8089:80"
+    container_name: mmto-attendance-system
+    restart: unless-stopped
+    volumes:
+      # Volumen persistente para la base de datos SQLite
+      - mmto_database:/app/database
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+
+volumes:
+  mmto_database:
+    driver: local

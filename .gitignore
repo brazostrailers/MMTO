@@ -1,0 +1,33 @@
+# Node modules
+node_modules/
+
+# Base de datos
+database/
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# Docker volumes
+volumes/
+
+# Archivos temporales
+.tmp/
+temp/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Archivos de configuración local
+.env
+.env.local
+
+# Dependencias npm
+package-lock.json
